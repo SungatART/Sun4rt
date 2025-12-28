@@ -7,8 +7,12 @@ export function formatDate(date: string, includeRelative = false) {
 
   const targetDate = new Date(date);
   const yearsAgo = currentDate.getFullYear() - targetDate.getFullYear();
-  const monthsAgo = currentDate.getMonth() - targetDate.getMonth();
+  let monthsAgo = currentDate.getMonth() - targetDate.getMonth();
   const daysAgo = currentDate.getDate() - targetDate.getDate();
+
+  if (daysAgo < 0) {
+    monthsAgo -= 1;
+  }
 
   let formattedDate = "";
 
@@ -16,10 +20,18 @@ export function formatDate(date: string, includeRelative = false) {
     formattedDate = `${yearsAgo}y ago`;
   } else if (monthsAgo > 0) {
     formattedDate = `${monthsAgo}mo ago`;
-  } else if (daysAgo > 0) {
-    formattedDate = `${daysAgo}d ago`;
   } else {
-    formattedDate = "Today";
+    const diffTime = currentDate.getTime() - targetDate.getTime();
+    if (diffTime < 0) {
+      formattedDate = "Today";
+    } else {
+      const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+      if (diffDays > 0) {
+        formattedDate = `${diffDays}d ago`;
+      } else {
+        formattedDate = "Today";
+      }
+    }
   }
 
   const fullDate = targetDate.toLocaleString("en-us", {
