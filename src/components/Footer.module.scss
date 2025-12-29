@@ -1,7 +1,18 @@
 @use "./breakpoints.scss" as breakpoints;
 
-@media (max-width: breakpoints.$s) {
-    .mobile {
-        text-align: center;
-    }
+.footer {
+  width: 100%;
+  border-top: 1px solid var(--border-neutral-alpha-weak);
+  background-color: var(--surface-background-page);
+
+  @media (max-width: breakpoints.$s) {
+    background-color: transparent;
+    border-top: none;
+  }
+}
+
+.mobile {
+  @media (max-width: breakpoints.$s) {
+    text-align: center;
+  }
 }
