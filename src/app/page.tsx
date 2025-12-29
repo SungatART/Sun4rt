@@ -28,7 +28,7 @@ export async function generateMetadata() {
 
 export default function Home() {
   return (
-    <Column maxWidth="m" gap="xl" paddingY="12" horizontal="center">
+    <Column maxWidth="m" gap="3xl" paddingY="3xl" horizontal="center">
       <Schema
         as="webPage"
         baseURL={baseURL}
@@ -42,20 +42,15 @@ export default function Home() {
           image: `${baseURL}${person.avatar}`,
         }}
       />
-      <Column fillWidth horizontal="center" gap="m">
+      <Column fillWidth horizontal="center" gap="l">
         <Column maxWidth="s" horizontal="center" align="center">
           {home.featured.display && (
-            <RevealFx
-              fillWidth
-              horizontal="center"
-              paddingTop="16"
-              paddingBottom="32"
-              paddingLeft="12"
-            >
+            <RevealFx fillWidth horizontal="center" paddingBottom="m">
               <Badge
+                border="brand-alpha-strong"
                 background="brand-alpha-weak"
-                paddingX="12"
-                paddingY="4"
+                paddingX="l"
+                paddingY="m"
                 onBackground="neutral-strong"
                 textVariant="label-default-s"
                 arrow={false}
@@ -65,33 +60,38 @@ export default function Home() {
               </Badge>
             </RevealFx>
           )}
-          <RevealFx translateY="4" fillWidth horizontal="center" paddingBottom="16">
-            <Heading wrap="balance" variant="display-strong-l">
+          <RevealFx delay={0.1} fillWidth horizontal="center" paddingBottom="m">
+            <Heading wrap="balance" variant="display-strong-2xl">
               {home.headline}
             </Heading>
           </RevealFx>
-          <RevealFx translateY="8" delay={0.2} fillWidth horizontal="center" paddingBottom="32">
-            <Text wrap="balance" onBackground="neutral-weak" variant="heading-default-xl">
+          <RevealFx delay={0.2} fillWidth horizontal="center" paddingBottom="l">
+            <Text
+              wrap="balance"
+              onBackground="neutral-weak"
+              variant="heading-default-xl"
+              s={{ variant: "heading-default-l" }}
+            >
               {home.subline}
             </Text>
           </RevealFx>
-          <RevealFx paddingTop="12" delay={0.4} horizontal="center" paddingLeft="12">
+          <RevealFx delay={0.3} horizontal="center">
             <Button
               id="about"
               data-border="rounded"
               href={about.path}
               variant="secondary"
-              size="m"
+              size="l"
               weight="default"
               arrowIcon
             >
-              <Row gap="8" vertical="center" paddingRight="4">
+              <Row gap="s" vertical="center" paddingRight="6">
                 {about.avatar.display && (
                   <Avatar
-                    marginRight="8"
+                    marginRight="m"
                     style={{ marginLeft: "-0.75rem" }}
                     src={person.avatar}
-                    size="m"
+                    size="l"
                   />
                 )}
                 {about.title}
@@ -100,7 +100,7 @@ export default function Home() {
           </RevealFx>
         </Column>
       </Column>
-      <RevealFx translateY="16" delay={0.6}>
+      <RevealFx delay={0.4}>
         <Projects range={[1, 1]} />
       </RevealFx>
       {routes["/blog"] && (
